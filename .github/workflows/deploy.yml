@@ -43,7 +43,9 @@ jobs:
       - name: Install Quartz plugins
         run: npx quartz plugin install
       - name: Build Quartz
-        run: npm run build:github-pages
+        # self-host profile: root paths and CNAME for wiki.zhanzhanai.com.
+        # Default output is public/ (scripts/build-profile.mjs).
+        run: npm run build:self-host
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

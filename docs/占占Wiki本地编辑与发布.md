@@ -36,7 +36,7 @@ node scripts/rebuild-author-view.mjs
 2. 浏览器打开 `http://localhost:8080`，检查文章、目录、搜索和手机宽度。
 3. 对 Jarvis 说：`发布占占 Wiki`。
 
-这句话不是“直接上线”。Jarvis 的发布契约是：审查差异与公开边界 → 只提交确认过的文件 → 普通推送 → 用 self-host profile 确定性构建 → 冻结 artifact 与 SHA → 交给 release owner 部署 → 线上浏览器验收 → 记录可回滚的上一 release。任何一步失败都停止，不把未验收版本切到正式站。
+这句话的上线路径是：审查差异与公开边界 → 只提交确认过的文件 → 推送到 `main`。`.github/workflows/deploy.yml` 用 self-host profile 构建（默认输出 `public/`，其中 `CNAME` 为 `wiki.zhanzhanai.com`）并部署到 GitHub Pages。DNS 把 `wiki` CNAME 到 `buyicoder.github.io` 之后，https://wiki.zhanzhanai.com 就是这个站点。制品由这条工作流发布。任何一步失败都停止，未审查的改动留在本地。
 
 ## 发布前边界
 
@@ -53,11 +53,22 @@ node scripts/wiki-author-status.mjs
 
 ## 确定性 self-host 构建
 
-正式站只使用现有 profile，不建立第二条发布路径：
+正式站使用现有 self-host profile，由 GitHub Pages 这一条工作流发布到 https://wiki.zhanzhanai.com 。
+
+本地复现 CI 产物：
+
+```bash
+cd /Users/m/Documents/部署mac/zhanzhan-wiki
+npm run build:self-host
+```
+
+产物在 `public/`。`CNAME` 的内容应为 `wiki.zhanzhanai.com`。
+
+需要隔离工作区核对时，仍可使用同一 profile：
 
 ```bash
 cd /Users/m/Documents/部署mac/zhanzhan-wiki
 node scripts/build-selfhost-release.mjs /tmp/zhanzhan-wiki-self-host /tmp/zhanzhan-wiki-self-host.release-manifest.json
 ```
 
-该脚本从当前 `HEAD` 建立临时、只读语义的 detached worktree，再调用既有 self-host profile 构建；因此当前工作目录里的未提交草稿不会混入 artifact。它拒绝覆盖已有输出，构建后执行现有 artifact 验证，并生成按路径排序的逐文件 SHA-256 manifest，记录 source commit、文件数和整个 artifact tree SHA-256。交付 release owner 时必须同时交付 artifact 目录与该 manifest；owner 以 `source_commit + tree_sha256` 命名 release、在服务器复算后再原子切换。向 GitHub 推送会更新过渡期 GitHub Pages，但不会自动修改 `wiki.zhanzhanai.com` 的 self-host release。
+该脚本从当前 `HEAD` 建立临时、只读语义的 detached worktree，再调用既有 self-host profile 构建；因此当前工作目录里的未提交草稿不会混入 artifact。它拒绝覆盖已有输出，构建后执行现有 artifact 验证，并生成按路径排序的逐文件 SHA-256 manifest。用它在本地核对。推送到 `main` 会更新 GitHub Pages；在 DNS 已把 `wiki.zhanzhanai.com` 指到 `buyicoder.github.io` 时，这次推送就是正式站更新。
