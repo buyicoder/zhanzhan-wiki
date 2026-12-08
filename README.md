@@ -1,6 +1,6 @@
 # 占占的数字花园
 
-我的公开知识库，站点：https://buyicoder.github.io/zhanzhan-wiki
+我的公开知识库，站点：https://wiki.zhanzhanai.com
 
 这不是文章合集，是**私人记忆库的公开投影**。每篇内容公开标注创作方式（✍️ 手写 / 🗣️ 口述整理 / 🤝 AI 起草我重写 / 🤖 AI 生成我背书）和成熟度（🌱 种子 / 🌿 生长中 / 🌲 长青），规则见 [content/conventions.md](content/conventions.md)。
 
@@ -26,24 +26,19 @@ npx quartz plugin install
 npx quartz build --serve   # 本地预览 http://localhost:8080
 ```
 
-`main` 分支的每次 push 触发 `.github/workflows/deploy.yml` 自动构建部署。
+`main` 分支的每次 push 触发 `.github/workflows/deploy.yml`。这条工作流用 self-host profile 构建，并把 `public/` 发布到 GitHub Pages。正式站是 https://wiki.zhanzhanai.com ：GitHub Pages 自定义域名，页面在根路径。
 
 ## 发布 profile
 
-构建时必须明确选择目标，不共用含糊的部署路径：
+只有一条发布路径：
 
 ```bash
-# GitHub Pages 过渡站：https://buyicoder.github.io/zhanzhan-wiki/
-npm run build:github-pages -- --output public-github-pages
-
-# 自托管正式站：https://wiki.zhanzhanai.com/（根路径）
-npm run build:self-host -- --output public-self-host
+npm run build:self-host
 ```
 
-`quartz.config.yaml` 仍保留为 GitHub Pages 兼容默认值，CI 则显式使用
-`quartz.config.github-pages.yaml`。自托管制品必须使用
-`quartz.config.self-host.yaml`；该 profile 的 canonical、sitemap、RSS、OG 和 CNAME
-统一指向 `wiki.zhanzhanai.com`，且不携带 `/zhanzhan-wiki/` base path。
+不传 `--output` 时，产物目录是 `public/`。`quartz.config.self-host.yaml` 的 `baseUrl` 为 `wiki.zhanzhanai.com`，已启用的 [cname 插件](https://github.com/quartz-community/cname) 在该目录写入 `CNAME`，内容是主机名 `wiki.zhanzhanai.com`。canonical、sitemap、RSS 同样指向这个域名，链接不带 `/zhanzhan-wiki/` 前缀。CI 上传的就是这个 `public/`。
+
+`quartz.config.yaml` 与 `quartz.config.github-pages.yaml` 使用同一自定义域名和根路径，避免本地或旧命令再生成项目站前缀。CI 不运行 `build:github-pages`。
 
 ## 内容结构
 

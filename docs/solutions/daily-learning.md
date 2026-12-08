@@ -41,5 +41,5 @@ can resolve outside the folder after crawl-link rewriting. Verify the rendered
 index-to-note navigation in a browser, not only that the output file exists.
 Do not invent learning notes to populate the empty state. Remove the first-note
 empty-state paragraph from each index when publishing its first actual note.
-Build using the self-host profile and follow the existing manifest-verified
-atomic deployment process.
+Build with `npm run build:self-host`. Production publish is the GitHub Pages
+workflow on `main`, which deploys that profile to https://wiki.zhanzhanai.com.

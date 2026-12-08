@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Local default. Public site is GitHub Pages at wiki.zhanzhanai.com (root paths).
 configuration:
   pageTitle: 占占的 AI 成长知识库
   pageTitleSuffix: ""
@@ -7,7 +8,7 @@ configuration:
   analytics:
     provider: null
   locale: zh-CN
-  baseUrl: buyicoder.github.io/zhanzhan-wiki
+  baseUrl: wiki.zhanzhanai.com
   ignorePatterns:
     - private
     - templates
@@ -203,8 +204,9 @@ plugins:
     enabled: true
     options:
       links:
-        诚实规则: /zhanzhan-wiki/conventions
-        Now: /zhanzhan-wiki/now
+        诚实规则: /conventions
+        Now: /now
+        隐私与统计: /privacy
         GitHub: https://github.com/buyicoder/zhanzhan-wiki
   - source: github:quartz-community/recent-notes
     enabled: false

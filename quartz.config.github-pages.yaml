@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Production Pages deploy uses quartz.config.self-host.yaml.
+# This profile keeps the same custom-domain root so it does not emit /zhanzhan-wiki/ URLs.
 configuration:
   pageTitle: 占占的 AI 成长知识库
   pageTitleSuffix: ""
@@ -7,7 +9,7 @@ configuration:
   analytics:
     provider: null
   locale: zh-CN
-  baseUrl: buyicoder.github.io/zhanzhan-wiki
+  baseUrl: wiki.zhanzhanai.com
   ignorePatterns:
     - private
     - templates
@@ -203,9 +205,9 @@ plugins:
     enabled: true
     options:
       links:
-        诚实规则: /zhanzhan-wiki/conventions
-        Now: /zhanzhan-wiki/now
-        隐私与统计: https://wiki.zhanzhanai.com/privacy
+        诚实规则: /conventions
+        Now: /now
+        隐私与统计: /privacy
         GitHub: https://github.com/buyicoder/zhanzhan-wiki
   - source: github:quartz-community/recent-notes
     enabled: false
